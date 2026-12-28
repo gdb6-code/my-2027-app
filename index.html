@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f1e8">
+<title>MY 2027 — The Woman I'm Becoming</title>
+<style>
+:root{--bg:#f7f1e8;--card:#fffdf9;--ink:#3f382f;--muted:#8a7d6e;--gold:#b18b55;--line:#e8ddce;--rose:#ead8d0;--green:#71816b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:28px 18px 20px;background:linear-gradient(135deg,#eee2d3,#faf6ef);border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:auto}h1{font:500 27px Georgia,serif;margin:0 0 5px;letter-spacing:.3px}header p{margin:0;color:var(--muted)}.date{font-size:12px;color:var(--muted);margin-top:12px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;background:#fbf8f2;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 13px;border-radius:22px;white-space:nowrap;cursor:pointer}nav button.active{background:var(--ink);color:white}
+main{max-width:900px;margin:auto;padding:18px 14px 60px}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold);font-weight:700}.big{font:30px Georgia,serif}.muted{color:var(--muted);font-size:13px}h2{font:23px Georgia,serif;margin:5px 0 14px}h3{font:18px Georgia,serif;margin:0 0 10px}label{display:block;margin:9px 0 4px;font-size:13px;color:var(--muted)}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fffefa;color:var(--ink);font:inherit}textarea{min-height:75px;resize:vertical}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--ink);color:white;cursor:pointer;margin-top:9px}.btn.light{background:#eee4d8;color:var(--ink)}.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0e9df}.task:last-child{border:0}.task input{width:auto;margin-top:4px;accent-color:var(--green)}.task span{flex:1}.task input:checked+span{text-decoration:line-through;color:#9a9187}.progress{height:8px;background:#eee6dc;border-radius:20px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}.stat{display:flex;justify-content:space-between;gap:10px}.meal{padding:10px 0;border-bottom:1px solid #f0e9df}.meal:last-child{border:0}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.small{font-size:12px}.quote{font:20px/1.4 Georgia,serif;color:#786144}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">A fresh chapter · 2027</div>
+<h1>MY 2027 — The Woman I'm Becoming</h1>
+<p>A calm space for your goals, routines, money and growth.</p>
+<div class="date" id="today"></div>
+</div></header>
+<nav id="nav">
+<button class="active" data-tab="home">Home</button><button data-tab="routine">Daily routine</button><button data-tab="career">Career</button><button data-tab="food">Food & water</button><button data-tab="money">Money</button><button data-tab="mindset">Mindset</button><button data-tab="roadmap">2027 roadmap</button>
+</nav>
+<main>
+<section class="panel active" id="home">
+<h2>Good things grow with consistency.</h2>
+<div class="grid">
+<div class="card"><div class="eyebrow">Today's progress</div><div class="big" id="homeProgress">0%</div><div class="progress"><i id="homeBar"></i></div><div class="muted">Your daily routine checklist</div></div>
+<div class="card"><div class="eyebrow">Water today</div><div class="big"><span id="waterHome">0</span> / <span id="waterGoalHome">8</span></div><div class="muted">Glasses · edit your target in Food & water</div></div>
+<div class="card"><div class="eyebrow">Savings target</div><div class="big" id="savingHome">AED 3,000</div><div class="muted">Monthly goal · editable in Money</div></div>
+<div class="card"><div class="eyebrow">Today's reminder</div><p class="quote" id="dailyQuote">Small steps, repeated daily, create a different life.</p></div>
+</div>
+<div class="card"><h3>Today's focus</h3><div id="homeTasks"></div><button class="btn light" onclick="showTab('routine')">Open my routine</button></div>
+<div class="card"><h3>My 2027 priorities</h3><ul><li>Build savings and prepare to buy a small home in Algeria.</li><li>Grow into a better-paid business operations role.</li><li>Prepare for cabin crew opportunities.</li><li>Care for my health, confidence and appearance.</li><li>Learn, travel and welcome healthy relationships.</li></ul></div>
+</section>
+<section class="panel" id="routine">
+<h2>My daily routine</h2><p class="muted">Tick each task when you finish. Edit the list to fit your real day.</p>
+<div class="card"><div class="stat"><b>Routine completion</b><b id="routineCount">0 / 0</b></div><div class="progress"><i id="routineBar"></i></div><div id="routineTasks"></div><button class="btn light" onclick="addTask()">+ Add a task</button></div>
+<div class="card"><h3>My routine times</h3><div class="grid">
+<div><label>Wake up</label><input id="wakeTime" type="time" value="05:45"></div><div><label>Leave for work</label><input id="leaveTime" type="time" value="06:30"></div><div><label>After-work walk</label><input id="walkTime" type="time" value="18:30"></div><div><label>Sleep target</label><input id="sleepTime" type="time" value="22:00"></div>
+</div><button class="btn" onclick="saveTimes()">Save times</button><p class="muted">These are planning notes, not phone alarms. Use the iPhone Clock or Reminders app for alerts.</p></div>
+</section>
+<section class="panel" id="career">
+<h2>Career growth</h2><div class="card"><div class="eyebrow">Main learning path</div><h3>Business Operations + Excel + CRM</h3><p class="muted">Build practical skills and examples for operations, office coordination and customer support roles.</p>
+<div id="studyTasks"></div><div class="progress"><i id="studyBar"></i></div><div class="muted" id="studyCount"></div></div>
+<div class="card"><h3>Career goals</h3><div id="careerTasks"></div><button class="btn light" onclick="addCareerTask()">+ Add career goal</button></div>
+<div class="card"><h3>Applications tracker</h3><label>Company / role</label><input id="appCompany" placeholder="e.g. Etihad — Cabin Crew"><label>Status</label><select id="appStatus"><option>Applied</option><option>In review</option><option>Interview</option><option>Assessment</option><option>Offer</option><option>Not selected</option></select><button class="btn" onclick="addApplication()">Add application</button><div id="applications"></div></div>
+</section>
+<section class="panel" id="food">
+<h2>Food & water</h2><div class="card"><h3>Water tracker</h3><div class="big"><span id="waterCount">0</span> glasses</div><div class="row"><button class="btn" onclick="changeWater(1)">+ Add glass</button><button class="btn light" onclick="changeWater(-1)">− Remove</button></div><label>My daily glass target</label><input id="waterGoal" type="number" min="1" max="20" value="8"><button class="btn light" onclick="saveWaterGoal()">Save target</button><p class="muted">Choose a comfortable target for yourself; hydration needs vary with weather, activity and health.</p></div>
+<div class="card"><h3>Simple gluten-free, dairy-free meal ideas</h3><p class="muted">Adjust portions and ingredients to your needs. Check labels for gluten and milk ingredients.</p>
+<div class="meal"><b>Breakfast</b><br>Eggs, avocado and fruit, or certified gluten-free toast.</div>
+<div class="meal"><b>Lunch</b><br>Salmon or tuna with rice and vegetables.</div>
+<div class="meal"><b>Snack</b><br>Fruit with nuts, or hummus and cucumber.</div>
+<div class="meal"><b>Dinner</b><br>Chicken with mushrooms, potatoes and salad.</div>
+<label>My meals / food notes</label><textarea id="foodNotes" placeholder="Write what you plan to eat today..."></textarea><button class="btn" onclick="saveFoodNotes()">Save food notes</button></div>
+<div class="card"><h3>Grocery list</h3><div id="groceryList"></div><button class="btn light" onclick="addGrocery()">+ Add grocery item</button></div>
+</section>
+<section class="panel" id="money">
+<h2>My money plan</h2><div class="card"><div class="grid"><div><label>Monthly income (AED)</label><input id="income" type="number" value="5500"></div><div><label>Rent (AED)</label><input id="rent" type="number" value="1600"></div><div><label>Monthly savings goal (AED)</label><input id="savingGoal" type="number" value="3000"></div><div><label>Current savings balance (AED)</label><input id="balance" type="number" value="0"></div></div><button class="btn" onclick="saveBudget()">Save money plan</button><div class="card" style="margin-top:14px;background:#faf5ed"><div class="eyebrow">After rent and planned savings</div><div class="big" id="remaining">AED 900</div><div class="muted">Before transport, food and all other expenses.</div></div></div>
+<div class="card"><h3>Track an expense</h3><label>Description</label><input id="expenseName" placeholder="e.g. groceries"><div class="row"><div><label>Amount (AED)</label><input id="expenseAmount" type="number" min="0" step=".01"></div><div><label>Category</label><select id="expenseCategory"><option>Food</option><option>Transport</option><option>Personal</option><option>Beauty</option><option>Going out</option><option>Bills</option><option>Other</option></select></div></div><button class="btn" onclick="addExpense()">Add expense</button><div id="expenses"></div><div class="stat"><b>Total recorded expenses</b><b id="expenseTotal">AED 0</b></div></div>
+</section>
+<section class="panel" id="mindset">
+<h2>Mindset & confidence</h2><div class="card"><div class="eyebrow">Today's affirmation</div><p class="quote" id="affirmation">I am building a life that feels peaceful, secure and exciting.</p><button class="btn light" onclick="newAffirmation()">New affirmation</button></div>
+<div class="card"><h3>Gratitude</h3><label>Three things I'm grateful for</label><textarea id="gratitude" placeholder="Today I am grateful for..."></textarea><label>My intention for today</label><textarea id="intention" placeholder="Today I will focus on..."></textarea><label>What did I do well?</label><textarea id="reflection" placeholder="One thing I am proud of..."></textarea><button class="btn" onclick="saveMindset()">Save reflection</button></div>
+<div class="card"><h3>Small reminder</h3><p>Manifestation can help you focus your attention and motivation. Pair every dream with one practical action you can take today.</p></div></section>
+<section class="panel" id="roadmap">
+<h2>My 2027 roadmap</h2><p class="muted">A flexible monthly guide. Update each month's focus as life changes.</p><div id="months"></div>
+</section>
+<div class="footer">Made for your next chapter · Your progress is saved in this browser on this device.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const date=todayKey();$('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const defaultTasks=['Wake up and make my bed','Drink water and get ready','Eat a nourishing breakfast','Review my top 3 priorities','Complete my work responsibilities','Study Excel / operations / CRM','Eat a balanced lunch','Take a walk or get my daily steps','Prepare a nourishing dinner','Complete evening skincare','Practise English or French','Write gratitude and prepare for tomorrow','Put my phone away and wind down'];
+let tasks=load('routineTasks',defaultTasks),done=load('done_'+date,[]),water=load('water_'+date,0),waterGoal=load('waterGoal',8);
+let study=load('study_'+date,[false,false,false,false]);
+let studyLabels=['Excel practice — 1 hour','Business Operations learning — 1 hour','CRM learning — 1 hour','Practical project / portfolio — 1 hour'];
+let careerTasks=load('careerTasks',['Update CV for operations roles','Practise Excel formulas and reports','Build one practical office workflow example','Prepare interview answers','Check Etihad and Air Arabia application updates']);
+let groceries=load('groceries',['Eggs','Rice','Salmon or tuna','Chicken','Mushrooms','Potatoes','Vegetables','Fruit','Nuts','Olive oil']);
+let apps=load('applications',[]),expenses=load('expenses',[]);
+const checkedList=(arr,checks,callback)=>arr.map((x,i)=>`<label class="task"><input type="checkbox" ${checks.includes(i)?'checked':''} onchange="${callback}(${i},this.checked)"><span>${esc(x)}</span></label>`).join('');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(t){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function renderRoutine(){ $('routineTasks').innerHTML=tasks.map((x,i)=>`<label class="task"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleTask(${i},this.checked)"><span>${esc(x)}</span></label>`).join('');$('homeTasks').innerHTML=tasks.slice(0,5).map((x,i)=>`<label class="task"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleTask(${i},this.checked)"><span>${esc(x)}</span></label>`).join('');let n=done.length,p=tasks.length?Math.round(n/tasks.length*100):0;$('routineCount').textContent=`${n} / ${tasks.length}`;$('routineBar').style.width=p+'%';$('homeProgress').textContent=p+'%';$('homeBar').style.width=p+'%'}
+function toggleTask(i,v){done=v?[...new Set([...done,i])]:done.filter(x=>x!==i);save('done_'+date,done);renderRoutine()}
+function addTask(){let x=prompt('What task would you like to add?');if(x?.trim()){tasks.push(x.trim());save('routineTasks',tasks);renderRoutine()}}
+function renderStudy(){$('studyTasks').innerHTML=studyLabels.map((x,i)=>`<label class="task"><input type="checkbox" ${study[i]?'checked':''} onchange="toggleStudy(${i},this.checked)"><span>${x}</span></label>`).join('');let n=study.filter(Boolean).length;$('studyCount').textContent=`${n} of 4 learning sessions completed`;$('studyBar').style.width=(n/4*100)+'%'}
+function toggleStudy(i,v){study[i]=v;save('study_'+date,study);renderStudy()}
+function renderCareer(){$('careerTasks').innerHTML=careerTasks.map((x,i)=>`<label class="task"><input type="checkbox" ${load('careerDone',[]).includes(i)?'checked':''} onchange="toggleCareer(${i},this.checked)"><span>${esc(x)}</span></label>`).join('')}
+function toggleCareer(i,v){let a=load('careerDone',[]);a=v?[...new Set([...a,i])]:a.filter(x=>x!==i);save('careerDone',a);renderCareer()}
+function addCareerTask(){let x=prompt('Add a career goal');if(x?.trim()){careerTasks.push(x.trim());save('careerTasks',careerTasks);renderCareer()}}
+function changeWater(n){water=Math.max(0,water+n);save('water_'+date,water);renderWater()}
+function renderWater(){$('waterCount').textContent=water;$('waterHome').textContent=water;$('waterGoalHome').textContent=waterGoal;$('waterGoal').value=waterGoal}
+function saveWaterGoal(){waterGoal=Math.max(1,Math.min(20,Number($('waterGoal').value)||8));save('waterGoal',waterGoal);renderWater()}
+function saveTimes(){['wakeTime','leaveTime','walkTime','sleepTime'].forEach(id=>save(id,$(id).value));alert('Your routine times are saved. Set actual alerts in iPhone Clock or Reminders.')}
+function renderGroceries(){$('groceryList').innerHTML=groceries.map((x,i)=>`<label class="task"><input type="checkbox" ${load('groceryDone',[]).includes(i)?'checked':''} onchange="toggleGrocery(${i},this.checked)"><span>${esc(x)}</span></label>`).join('')}
+function toggleGrocery(i,v){let a=load('groceryDone',[]);a=v?[...a,i]:a.filter(x=>x!==i);save('groceryDone',a);renderGroceries()}
+function addGrocery(){let x=prompt('Add grocery item');if(x?.trim()){groceries.push(x.trim());save('groceries',groceries);renderGroceries()}}
+function saveFoodNotes(){save('foodNotes', $('foodNotes').value);alert('Food notes saved.')}
+function saveBudget(){['income','rent','savingGoal','balance'].forEach(id=>save(id,Number($(id).value)||0));renderBudget();alert('Money plan saved.')}
+function renderBudget(){['income','rent','savingGoal','balance'].forEach(id=>{let v=load(id,null);if(v!==null)$(id).value=v});let remain=(Number($('income').value)||0)-(Number($('rent').value)||0)-(Number($('savingGoal').value)||0);$('remaining').textContent='AED '+remain.toLocaleString('en-AE');$('savingHome').textContent='AED '+(Number($('savingGoal').value)||0).toLocaleString('en-AE')}
+function addExpense(){let name=$('expenseName').value.trim(),amount=Number($('expenseAmount').value);if(!name||amount<=0){alert('Enter an expense description and amount.');return}expenses.unshift({name,amount,category:$('expenseCategory').value,date});save('expenses',expenses);$('expenseName').value='';$('expenseAmount').value='';renderExpenses()}
+function renderExpenses(){let today=expenses.filter(e=>e.date===date);$('expenses').innerHTML=today.map((e,i)=>`<div class="task"><span>${esc(e.name)} <small class="muted">· ${esc(e.category)}</small></span><b>AED ${e.amount.toFixed(2)}</b><button class="btn light" onclick="deleteExpense(${expenses.indexOf(e)})">Delete</button></div>`).join('')||'<p class="muted">No expenses recorded today.</p>';$('expenseTotal').textContent='AED '+today.reduce((s,e)=>s+e.amount,0).toFixed(2)}
+function deleteExpense(i){expenses.splice(i,1);save('expenses',expenses);renderExpenses()}
+function addApplication(){let c=$('appCompany').value.trim();if(!c)return;apps.unshift({company:c,status:$('appStatus').value});save('applications',apps);$('appCompany').value='';renderApps()}
+function renderApps(){$('applications').innerHTML=apps.map((a,i)=>`<div class="task"><span><b>${esc(a.company)}</b><br><small class="muted">${esc(a.status)}</small></span><button class="btn light" onclick="deleteApp(${i})">Delete</button></div>`).join('')}
+function deleteApp(i){apps.splice(i,1);save('applications',apps);renderApps()}
+function saveMindset(){['gratitude','intention','reflection'].forEach(id=>save(id,$(id).value));alert('Your reflection is saved.')}
+const affirmations=['I am building a life that feels peaceful, secure and exciting.','I can learn new skills one focused step at a time.','I deserve respect, stability and healthy love.','My future is shaped by the choices I make today.','I am allowed to grow at my own pace.'];
+function newAffirmation(){$('affirmation').textContent=affirmations[Math.floor(Math.random()*affirmations.length)]}
+const months=[['January','Set your routines, track spending and begin Excel foundations.'],['February','Prepare for Armenia travel and keep your learning habit steady.'],['March','Build an Excel project and refresh your CV.'],['April','Learn CRM basics and practise customer journey workflows.'],['May','Create a simple operations portfolio project.'],['June','Apply consistently to suitable operations and cabin crew roles.'],['July','Review salary progress, savings and career direction.'],['August','Strengthen interview skills and complete another portfolio example.'],['September','Review property listings and understand buying costs in Algeria.'],['October','Build savings and compare realistic property options.'],['November','Review your achievements and prepare year-end applications.'],['December','Review 2027 progress and set your next financial and career milestones.']];
+function renderMonths(){$('months').innerHTML=months.map((m,i)=>`<div class="card"><div class="eyebrow">Month ${i+1}</div><h3>${m[0]}</h3><p>${m[1]}</p><label class="task"><input type="checkbox" ${load('monthDone',[]).includes(i)?'checked':''} onchange="toggleMonth(${i},this.checked)"><span>Mark monthly focus complete</span></label></div>`).join('')}
+function toggleMonth(i,v){let a=load('monthDone',[]);a=v?[...a,i]:a.filter(x=>x!==i);save('monthDone',a);renderMonths()}
+function init(){renderRoutine();renderStudy();renderCareer();renderWater();renderGroceries();renderBudget();renderExpenses();renderApps();renderMonths();['foodNotes','gratitude','intention','reflection'].forEach(id=>$(id).value=load(id,''));['wakeTime','leaveTime','walkTime','sleepTime'].forEach(id=>{let v=load(id,null);if(v)$(id).value=v});}
+init();
+</script>
+</body>
+</html>
